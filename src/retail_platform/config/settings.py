@@ -9,6 +9,11 @@ class Settings:
     postgres_db: str
     postgres_port: int
     data_dir: Path
+    minio_endpoint: str = "http://localhost:9000"
+    minio_access_key: str = ""
+    minio_secret_key: str = field(default="", repr=False)
+    bronze_bucket: str = "bronze"
+    dwh_db: str = "retail_dwh"
 
     @property
     def dsn(self) -> dict[str, str | int]:
@@ -19,6 +24,10 @@ class Settings:
             "user": self.postgres_user,
             "password": self.postgres_password,
         }
+
+    @property
+    def dwh_dsn(self) -> dict[str, str | int]:
+        return {**self.dsn, "dbname": self.dwh_db}
 
 
 def read_env(path: Path) -> dict[str, str]:
@@ -41,4 +50,7 @@ def load_settings(env_path: Path | None = None) -> Settings:
         postgres_db=values["POSTGRES_DB"],
         postgres_port=int(values.get("POSTGRES_PORT", "5432")),
         data_dir=root / "data" / "generated",
+        minio_endpoint=values.get("MINIO_ENDPOINT", "http://localhost:9000"),
+        minio_access_key=values.get("MINIO_ROOT_USER", ""),
+        minio_secret_key=values.get("MINIO_ROOT_PASSWORD", ""),
     )
