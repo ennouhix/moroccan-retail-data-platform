@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Clients nettoyés, une ligne par identifiant
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: city
+        data_tests: [not_null]
+
+  - name: stg_products
+    description: Produits nettoyés, une ligne par identifiant
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: sku
+        data_tests: [unique, not_null]
+
+  - name: stg_stores
+    description: Magasins nettoyés, une ligne par identifiant
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+      - name: store_code
+        data_tests: [unique, not_null]
+
+  - name: stg_sales
+    description: Ventes nettoyées, une ligne par ticket
+    columns:
+      - name: sale_id
+        data_tests: [unique, not_null]
+      - name: amount_mad
+        data_tests: [not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_stores')
+                field: store_id

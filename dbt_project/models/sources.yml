@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Snapshots bruts immuables produits par la Phase 3
+    database: retail_dwh
+    schema: bronze
+    tables:
+      - name: customers
+        description: Copie brute de erp.customers
+      - name: products
+        description: Copie brute de erp.products
+      - name: stores
+        description: Copie brute de erp.stores
+      - name: sales
+        description: Copie brute de erp.sales
