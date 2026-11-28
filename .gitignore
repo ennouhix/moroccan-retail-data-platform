@@ -1,0 +1,30 @@
+# Secrets et environnement
+.env
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Données générées (jamais dans Git)
+data/
+*.parquet
+*.csv
+!dbt_project/seeds/*.csv
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# Airflow
+airflow/logs/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
